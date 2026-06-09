@@ -17,6 +17,7 @@ return new class extends Migration
             $table->text('desc');
             $table->decimal('price', 8, 2); 
             $table->boolean('is_active')->default(true); 
+            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
             $table->timestamps();
         });
     }

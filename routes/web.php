@@ -9,15 +9,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-//basic route
-// Route::get('/users', function () {
-//     return view('user');
-// });
-
-// Route::get('/products', function () {
-//     return view('products');
-// });
-
 // user route:
 Route::get('/users', [UserController::class, 'index'])->name('users.index');
 Route::get('/users/{id}', [UserController::class, 'show'])
@@ -28,6 +19,11 @@ Route::get('/users/{username}/{email}', [UserController::class, 'getUsernameEmai
 
 // product route:
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
+Route::post('/products', [ProductController::class, 'store'])->name('products.store');
+Route::get('/products/{id}', [ProductController::class, 'edit'])->name('products.edit');
+Route::put('/products/{id}', [ProductController::class, 'update'])->name('products.update');
+Route::delete('/products/{id}', [ProductController::class, 'destroy'])->name('products.destroy');
 
 // category route:
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
