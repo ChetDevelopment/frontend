@@ -1,6 +1,5 @@
 @extends('layouts.app')
 @section('content')
-    <div class="container">
         {{-- {{dd($categories)}} --}}
         <a href="{{ route('products.create') }}" class="btn btn-info"> create+</a>
         <table class="table">
@@ -8,6 +7,9 @@
                 <tr>
                     <th>#</th>
                     <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Size</th>
                     <th>Des</th>
                     <th>Action</th>
                 </tr>
@@ -17,13 +19,16 @@
                     <tr>
                         <td>{{ $index + 1 }}</td>
                         <td>{{ $product->name }}</td>
+                        <td>{{ $product->category?->name }}</td>
+                        <td>{{ $product->price }}</td>
+                        <td>{{ $product->size }}</td>
                         <td>{{ $product->desc }}</td>
                         <td>
                             <a href="" data-bs-toggle="modal" data-bs-target="#showProduct{{ $product->id }}">
                                 <i class="fa-solid fa-eye text-success"></i>
                             </a>
                             |
-                            <a href="{{ route('product.edit', $product->id) }}">
+                            <a href="{{ route('products.edit', $product->id) }}">
                                 <i class="fa-solid fa-pen-to-square text-info"></i>
                             </a>
                             |
@@ -38,5 +43,4 @@
                 @endforeach
             </tbody>
         </table>
-    </div>
 @endsection

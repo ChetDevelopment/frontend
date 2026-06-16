@@ -15,7 +15,7 @@ class CategoryController extends Controller
         // Query Builder 
         // $categories = DB::table('categories')->get();
         // Eloquent ORM:
-        $categories = Category::orderBy('id', 'desc')->get();
+        $categories = Category::withCount('products')->orderBy('id', 'desc')->get();
         // dd($categories);
         return view('categories.list', compact('categories'));
     }
@@ -62,9 +62,13 @@ class CategoryController extends Controller
     }
     public function destroy($id)
     {
-        // dd($id);
         $category = Category::find($id);
         $category->delete();
+
+        if (request()->wantsJson()) {
+            return response()->json(['success' => true]);
+        }
+
         return redirect('/categories');
     }
 }

@@ -22,12 +22,17 @@ class ProductController extends Controller
 
     public function store()
     {
-        Product::create(
-            [
-                'name' => request()->name,
-                'desc' => request()->desc,
-            ]
-        );
+        $validated = request()->validate([
+            'name' => 'required',
+            'desc' => 'required',
+            'price' => 'required|numeric',
+            'category_id' => 'required|exists:categories,id',
+            'size' => 'required',
+        ]);
+
+        Product::create($validated);
+
+        return redirect('/products');
     }
 
     public function edit($id)
@@ -38,13 +43,16 @@ class ProductController extends Controller
 
     public function update($id)
     {
+        $validated = request()->validate([
+            'name' => 'required',
+            'desc' => 'required',
+            'price' => 'required|numeric',
+            'category_id' => 'required|exists:categories,id',
+            'size' => 'required',
+        ]);
+
         $product = Product::find($id);
-        $product->update(
-            [
-                'name' => request()->name,
-                'desc' => request()->desc,
-            ]
-        );
+        $product->update($validated);
         return redirect('/products');
     }
 
@@ -52,6 +60,11 @@ class ProductController extends Controller
     {
         $product = Product::find($id);
         $product->delete();
+
+        if (request()->wantsJson()) {
+            return response()->json(['success' => true]);
+        }
+
         return redirect('/products');
     }
 }

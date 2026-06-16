@@ -12,7 +12,7 @@
                         <p>{{ $product->name }}</p>
                     </div>
                     <div class="col-md-12">
-                        <p>{{ $product->dec }}</p>
+                        <p>{{ $product->desc }}</p>
                     </div>
                 </div>
             </div>
